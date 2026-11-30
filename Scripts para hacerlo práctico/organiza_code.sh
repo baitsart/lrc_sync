@@ -4,7 +4,7 @@ archivo="$1"
 
 link=$(grep "#Link a youtube:" "$archivo" | cut -d'=' -f2 | tr -d '\r')
 letra=$(grep -i -A 999999 "Link a youtube:" "$archivo" | tail -n +2)
-titulo=$(grep "Título de la canción" "$archivo" | cut -d']' -f2 | cut -d':' -f2 | sed 's/^ //; s/\r$//')
+titulo=$(grep -i "Título de la canción" "$archivo" | cut -d']' -f2 | cut -d':' -f2 | sed 's/^ //; s/\r$//')
 
 TITULO="$titulo" LINK="$link" LETRA="$letra" awk '
 {
